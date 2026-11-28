@@ -1,0 +1,37 @@
+.container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: sans-serif;
+  text-align: center;
+}
+input {
+  display: block;
+  width: 90%;
+  padding: 10px;
+  margin: 10px auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.toggle-btn {
+  background-color: transparent;
+  color: #007bff;
+  margin-top: 20px;
+}
+.message {
+  margin-top: 15px;
+  color: #333;
+  font-size: 14px;
+  word-break: break-all;
+}
