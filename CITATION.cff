@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project for academic or security-research purposes, please cite it."
+title: "SecurePAY"
+abstract: "A digital wallet and peer-to-peer payment platform for a web application security lifecycle project."
+authors:
+  - family-names: "Afzaal"
+    given-names: "Marryum"
+  - family-names: "Soomro"
+    given-names: "Hoor-ul-Ein"
+repository-code: "https://github.com/hurrainjhl/SecurePAY"
+license: MIT
+date-released: "2026-12-20"
+keywords:
+  - web security
+  - fintech
+  - application security

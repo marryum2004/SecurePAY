@@ -1,0 +1,18 @@
+name: Documentation request
+description: Request or report a documentation improvement
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Which document needs clarification or correction?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Describe the desired content or correction.
