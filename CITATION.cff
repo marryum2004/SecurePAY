@@ -3,10 +3,8 @@ message: "If you use this project for academic or security-research purposes, pl
 title: "SecurePAY"
 abstract: "A digital wallet and peer-to-peer payment platform for a web application security lifecycle project."
 authors:
-  - family-names: "Afzaal"
-    given-names: "Marryum"
-  - family-names: "Soomro"
-    given-names: "Hoor-ul-Ein"
+  - names:Marryum Afzaal
+  - names:Hoor-ul-Ein Soomro
 repository-code: "https://github.com/hurrainjhl/SecurePAY"
 license: MIT
 date-released: "2026-12-20"
