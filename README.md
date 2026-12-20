@@ -1,10 +1,11 @@
-# -SecurePAY
+# SecurePAY
 
 ### CY-351 Web Application Security Project — Digital Wallet & P2P Payment Platform
 
 **Course:** CY-351 Web Application Security | Fall 2026 | NCSA
 **Project Type:** Complex Computing Problem — Build → Exploit → Harden → Defend
-**Team:** Marryum Afzaal(233100) · Hoor-ul-Ein Soomro(231315)
+**Team:** Marryum Afzaal (233100) · Hoor-ul-Ein Soomro (231315)
+**Designated Lead:** Hoor-ul-Ein Soomro
 
 ---
 
@@ -23,9 +24,9 @@ Fall 2026, National Cyber Security Academy).
 The project demonstrates the full security lifecycle:
 **Build → Exploit → Harden → Defend**
 
-Two complete versions of the same application exist as separate branches:
-- **`vulnerable`** — a realistic fintech app with 12 deliberately introduced, documented security flaws spanning every required category.
-- **`hardened`** — the same app after proper mitigations, where every demonstrated attack fails or is reduced to justified residual risk.
+The repository separates the implementation into branches:
+- **`vulnerable`** — an intentionally insecure application used to demonstrate the planned vulnerabilities.
+- **`hardened`** — the remediation branch with parameterized queries and role, ownership, input, upload, CSRF, and audit-log controls.
 
 ---
 
@@ -55,29 +56,59 @@ Two complete versions of the same application exist as separate branches:
 
 | Branch | Purpose | Status |
 |--------|---------|--------|
-| `main` | Documentation, Scope Pack, README only |  Active |
-| `vulnerable` | Complete intentionally-vulnerable application |  Phase 2 |
-| `hardened` | Security-fixed version |  Phase 3 |
+| `main` | Scope Pack and project documentation | Active |
+| `vulnerable` | Intentionally vulnerable implementation | Phase 2 |
+| `hardened` | Security-remediated implementation | Phase 3 |
 
 ---
 
-## Planned Vulnerabilities 
+## Intentional Vulnerability Scope
 
-| ID | Category | Description |
-|----|----------|-------------|
-| F1 | Auth/session | Weak JWT secret + no algorithm validation |
-| F2 | Broken access control (horizontal) | IDOR on `/api/accounts/:id` |
-| F3 | Broken access control (vertical) | Missing function-level auth on `/api/admin/users` |
-| F4 | Broken access control (context) | Transfer initiator can self-approve |
-| F5 | Injection | SQLi in transaction filter |
-| F6 | XSS | Stored XSS in merchant payment-request notes |
-| F7 | CSRF | No CSRF token on admin freeze |
-| F8 | CORS | Wildcard origin with credentials |
-| F9 | File upload | Unrestricted KYC upload + path traversal |
-| F10 | Business logic | Negative-amount transfer + double-approval race |
-| F11 | API-specific (mass assignment) | `role` accepted on registration |
-| F12 | API-specific (rate limiting) | No rate limit on auth/transfer |
-| **CHAIN** | Multi-step | F11 → F3 → F7 (full system compromise) |
+| ID | Category | Planned weakness | Example location |
+|----|----------|-----------------|------------------|
+| V1 | Auth / session | Weak JWT handling, weak secret, or missing expiration validation | Auth module |
+| V2 | Auth / session | Weak password policy and no login lockout | `POST /api/auth/login` |
+| V3 | Broken access control (horizontal) | Account lookup without ownership verification | `GET /api/accounts/:id` |
+| V4 | Broken access control (vertical) | Missing role/authorization check | `POST /api/admin/freeze` |
+| V5 | Broken access control (context) | Initiator or other unapproved party settles a transfer out of state | Transfer approval workflow |
+| V6 | Injection | SQL injection from concatenated transaction-search input | `GET /api/transactions` |
+| V7 | XSS | Unsanitized transfer note or profile field rendered as raw HTML | Payment-note/profile views |
+| V8 | CSRF | State-changing admin and transfer actions lack CSRF protection | Admin and transfer actions |
+| V9 | CORS | Wildcard or reflected origin with credentials enabled | API CORS configuration |
+| V10 | File upload | KYC upload accepts unsafe types, sizes, and filenames | `POST /api/kyc/upload` |
+| V11 | Business logic | Negative amounts, insufficient-funds checks, or concurrent transfer abuse | Transfer workflow |
+| V12 | API-specific | Mass assignment or missing rate limiting on sensitive endpoints | Profile update and auth/transfer APIs |
+
+**Chained exploit:** V12 → V4 → V8. Mass assignment can elevate a role, a missing
+function-level check permits admin access, and CSRF can force privileged actions
+in an authenticated admin's browser.
+
+## API Surface
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| `POST` | `/api/auth/register` | Create a user account |
+| `POST` | `/api/auth/login` | Authenticate and issue a JWT |
+| `GET` | `/api/accounts/:id` | Retrieve account details and balance |
+| `POST` | `/api/transfers` | Initiate or settle a transfer |
+| `POST` | `/api/transfers/:id/approve` | Approve a pending transfer |
+| `GET` | `/api/transactions` | Search transaction history |
+| `POST` | `/api/kyc/upload` | Upload a KYC document |
+| `PUT` | `/api/users/:id` | Update profile information |
+| `POST` | `/api/admin/freeze` | Freeze or unfreeze an account |
+| `GET` | `/api/audit/logs` | Read audit log entries |
+
+## Implementation Snapshot
+
+- The `vulnerable` branch contains Node.js/Express and React/Vite applications,
+  PostgreSQL configuration, KYC upload handling, and intentionally vulnerable
+  routes.
+- The `hardened` branch removes input-role assignment, uses parameterized SQL,
+  verifies account ownership and admin roles, validates positive transfer
+  amounts, restricts and renames KYC uploads, requires a CSRF token, and
+  sanitizes audit-log actions.
+- The PostgreSQL-backed implementations use Docker Compose on local lab
+  infrastructure; they are not production-deployable applications.
 
 ---
 
